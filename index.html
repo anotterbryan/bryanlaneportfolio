@@ -159,7 +159,11 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .skillbox{margin-top:14px}
 .skillbox .skill{background:var(--white);box-shadow:0 0 0 1px var(--rule)}
 .skillbox .skill.on{background:var(--jacaranda);box-shadow:none}
-.skillbox h2{font-size:13px;font-weight:650;color:var(--tide);margin-bottom:8px}
+.skillbox summary{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--kelp);cursor:pointer;list-style:none;padding:4px 0}
+.skillbox summary::-webkit-details-marker{display:none}
+.skillbox summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.skillbox[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+.skillbox[open] summary{margin-bottom:8px}
 .skillbox .skills.folded .skill:nth-child(n+13):not(.on){display:none}
 .skillbox .toggle{font-size:12.5px;color:var(--jacaranda);font-weight:600;padding:7px 4px}
 
@@ -255,16 +259,16 @@ footer .cta{margin-top:18px}
     <p>Marketing, design, and online stores for small businesses and community organizations.</p>
     <p class="loc">San Diego, California</p>
     <div class="forbanner" id="forbanner"></div>
-    <div class="skillbox" id="skillbox" hidden>
-      <h2>Skills: pick one to see the work behind it</h2>
-      <div class="skills folded" id="skills"></div>
-    </div>
   </div>
   <div class="cta">
-    <a class="pill" href="mailto:bryanrlane@gmail.com">Email</a>
-    <a class="pill ghost" id="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
     <a class="pill ghost" id="resume" href="#" target="_blank" rel="noopener">Résumé</a>
+    <a class="pill ghost" id="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="pill" href="mailto:bryanrlane@gmail.com">Email</a>
   </div>
+  <details class="skillbox" id="skillbox" hidden>
+    <summary>Browse by skill</summary>
+    <div class="skills folded" id="skills"></div>
+  </details>
 </section>
 
 <div class="hl" id="hl">
@@ -300,7 +304,7 @@ footer .cta{margin-top:18px}
 <script>
 /* ===== Settings you can change ===== */
 const SHEET_ID = '1BfR_zvVMzZXX_2fJ0ThWfrynKkxEwXZ2lRq3caAbXXU'; // your "Control Panel" Google Sheet
-const LINKEDIN_URL = '';        // e.g. https://www.linkedin.com/in/your-name
+const LINKEDIN_URL = 'https://www.linkedin.com/in/studioln/';        // e.g. https://www.linkedin.com/in/your-name
 const RESUME_URL = '';          // a link to your résumé PDF
 const PROFILE_PHOTO = '';       // e.g. 'me.jpg' in the images folder; blank shows your initials
 /* Client logos: drop a square or round image into images/logos/ named after the tab,
@@ -455,7 +459,7 @@ function build(){
   const since = years.length ? Math.min(...years) : 2021;
   $('#stats').innerHTML = `<li><b>${items.length}</b><small>pieces</small></li><li><b>${cats.length}</b><small>clients</small></li><li><b>${new Date().getFullYear()-since}+</b><small>years</small></li>`;
   buildSkills();
-  const tabNames = ['All', ...TYPES.filter(t => items.some(it=>inType(it,t)))];
+  const tabNames = ['All', ...TYPES.filter(t => items.filter(it=>inType(it,t)).length >= 3)];
   if(!tabNames.includes(tab)) tab = 'All';
   $('#tabs').innerHTML = tabNames.map(t => {
     const n = items.filter(it=>inType(it,t)).length;
@@ -470,6 +474,7 @@ function buildSkills(){
   items.forEach(it => skillsOf(it).forEach(k => n[k] = (n[k]||0) + 1));
   const list = Object.entries(n).sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0]));
   $('#skillbox').hidden = !list.length;
+  if(skill) $('#skillbox').open = true;
   $('#skills').innerHTML = list.map(([k,c])=>`<button class="skill${k===skill?' on':''}" data-skill="${esc(k)}">${esc(k)}<b>${c}</b></button>`).join('')
     + (list.length > 12 ? `<button class="toggle" data-toggle>All ${list.length} skills</button>` : '');
 }
