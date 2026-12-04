@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E7EBE9">
 <title>Bryan Lane — Marketing, Design & E-commerce</title>
 <meta name="description" content="Marketing, design, and e-commerce work by Bryan Lane, San Diego.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,10 +23,11 @@
   --col:560px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:128px}
+html{scroll-behavior:smooth;scroll-padding-top:240px}
 body{background:var(--fog);color:var(--harbor);font-family:var(--font);font-size:16px;line-height:1.5;font-variation-settings:"opsz" 14;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--jacaranda);outline-offset:2px;border-radius:6px}
 
 /* ---------- Top bar ---------- */
@@ -35,6 +37,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mark{font-weight:750;font-size:19px;letter-spacing:-.02em;text-decoration:none;font-variation-settings:"opsz" 60}
 .pill{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:999px;background:var(--harbor);color:var(--fog);text-decoration:none;font-weight:600;font-size:14px}
 .pill.ghost{background:var(--white);color:var(--harbor);box-shadow:inset 0 0 0 1px var(--rule)}
+.pill{transition:background-color .15s,box-shadow .15s}
+.pill:hover{background:var(--kelp)}
+.pill.ghost:hover{background:var(--mist);box-shadow:inset 0 0 0 1px var(--tide)}
 
 /* ---------- Profile ---------- */
 .profile{max-width:calc(var(--col) + 32px);margin:0 auto;padding:28px 16px 8px}
@@ -57,10 +62,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hl{position:sticky;top:56px;z-index:25;background:rgba(231,235,233,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .hl-row{max-width:calc(var(--col) + 32px);margin:0 auto;display:flex;gap:14px;overflow-x:auto;padding:12px 16px 10px;scrollbar-width:none;scroll-snap-type:x proximity}
 .hl-row::-webkit-scrollbar{display:none}
-.bub{flex:none;width:72px;text-align:center;text-decoration:none;scroll-snap-align:start}
+.bub{flex:none;width:72px;text-align:center;text-decoration:none;scroll-snap-align:start;padding:0}
 .bub i{display:block;font-style:normal;width:64px;height:64px;margin:0 auto 6px;border-radius:50%;padding:2px;background:var(--rule);transition:background .25s}
 .bub i span{display:block;width:100%;height:100%;border-radius:50%;border:3px solid var(--fog);background:var(--mist) center/cover no-repeat}
 .bub em{font-style:normal;font-size:11.5px;line-height:1.25;display:block;color:var(--tide);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bub:hover i{background:var(--tide)}
 .bub.on i{background:conic-gradient(from 200deg,var(--jacaranda),var(--kelp),var(--jacaranda))}
 .bub.on em{color:var(--harbor);font-weight:600}
 .bub i span.none img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
@@ -76,12 +82,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tab:hover{color:var(--harbor)}
 .filter-note{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 4px;padding:10px 14px;border-radius:12px;background:var(--white);font-size:14px;box-shadow:inset 0 0 0 1px var(--rule)}
 .filter-note button{color:var(--jacaranda);font-weight:600;font-size:14px}
+.filter-note button:hover{text-decoration:underline}
 
 /* ---------- Feed ---------- */
 .feed{max-width:calc(var(--col) + 32px);margin:0 auto;padding:8px 16px 40px}
 .section-card{margin:28px 0 12px;padding:20px 20px 18px;border-radius:22px;background:var(--harbor);color:var(--fog);position:relative;overflow:hidden}
 .section-card:first-child{margin-top:12px}
-.section-card h2{font-size:clamp(24px,6vw,32px);line-height:1;letter-spacing:-.035em;font-weight:750;font-variation-settings:"opsz" 96;max-width:12ch}
+.section-card h2{font-size:clamp(24px,6vw,32px);line-height:1;letter-spacing:-.035em;font-weight:750;font-variation-settings:"opsz" 96;max-width:12ch;text-wrap:balance}
 .section-card p{margin-top:6px;font-size:14.5px;color:#B9C6C3;max-width:40ch}
 .section-card small{display:inline-block;margin-top:8px;font-size:13px;color:var(--fog);opacity:.75}
 .section-card .thumbs{display:none!important;position:absolute;right:-14px;top:18px;display:flex;flex-direction:column;gap:6px;opacity:.9}
@@ -108,7 +115,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .count{position:absolute;top:12px;right:12px;padding:3px 9px;border-radius:999px;background:rgba(18,42,48,.72);color:#fff;font-size:12px;font-weight:600}
 .arrow{position:absolute;top:50%;translate:0 -50%;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(0,0,0,.18);display:grid;place-items:center;opacity:0;transition:opacity .2s}
 .arrow.prev{left:10px}.arrow.next{right:10px}
-.media:hover .arrow:not([hidden]){opacity:1}
+.media:hover .arrow:not([hidden]),.arrow:focus-visible{opacity:1}
 .arrow[hidden]{display:none}
 .dots{display:flex;justify-content:center;gap:5px;padding:10px 0 0}
 .dots span{width:6px;height:6px;border-radius:50%;background:var(--rule);transition:background .2s,transform .2s}
@@ -136,6 +143,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tags span{font-size:12px;color:var(--kelp);background:var(--fog);border-radius:999px;padding:2px 9px}
 
 .empty{padding:60px 0;color:var(--tide);text-align:center}
+.empty a{color:var(--jacaranda);font-weight:600}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ---------- Project story + skills ---------- */
 .story{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
@@ -187,7 +196,7 @@ footer .cta{margin-top:18px}
 .pv-nav button[disabled]{opacity:.35}
 
 /* ---------- Lightbox ---------- */
-.lb{position:fixed;inset:0;z-index:70;background:rgba(10,24,28,.94);display:none;flex-direction:column}
+.lb{position:fixed;inset:0;z-index:70;background:rgba(10,24,28,.94);display:none;flex-direction:column;overscroll-behavior:contain}
 .lb.open{display:flex}
 .lb .slides{flex:1;aspect-ratio:auto;max-height:none}
 .lb .slides img{cursor:default;padding:56px 12px 24px}
@@ -217,7 +226,7 @@ footer .cta{margin-top:18px}
     <p class="loc">San Diego, California</p>
     <div class="forbanner" id="forbanner"></div>
     <div class="skillbox" id="skillbox" hidden>
-      <h2>Skills: tap one to see the work behind it</h2>
+      <h2>Skills: pick one to see the work behind it</h2>
       <div class="skills folded" id="skills"></div>
     </div>
   </div>
@@ -233,11 +242,12 @@ footer .cta{margin-top:18px}
   <nav class="hl-row" id="hl-row" aria-label="Filter"></nav>
 </div>
 
-<main class="feed" id="feed"></main>
+<p class="sr-only" id="status" aria-live="polite"></p>
+<main class="feed" id="feed"><p class="empty">Loading work…</p></main>
 
 <footer>
   <div class="card">
-    <h2>Let's make something together.</h2>
+    <h2>Let’s make something together.</h2>
     <p>Open to marketing, e-commerce, design, and events roles in San Diego and remote.</p>
     <div class="cta">
       <a class="pill" href="mailto:bryanrlane@gmail.com">bryanrlane@gmail.com</a>
@@ -274,6 +284,7 @@ const ENTITIES = [              // one tab per entity in the sheet, in this orde
   ['First UU', 'First UU', 'Print, storytelling, and services for First Unitarian Universalist Church of San Diego.'],
   ['Freelance & Personal', 'Freelance', 'Client sites, identities, and personal projects built with design and AI.'],
 ];
+const USE_LOGOS = false;       // set to true once you add logo files to images/logos/
 const IMAGES_TAB = 'Images';
 const TYPES = ['Social','Print','Branding','Photography','Web & AI','Projects','Writing','Video']; // tag columns = site tabs
 /* =================================== */
@@ -354,6 +365,7 @@ const avColor = s => AV_COLORS[[...s].reduce((a,c)=>a+c.charCodeAt(0),0) % AV_CO
 
 function avatar(it){
   const a = account(it);
+  if(!USE_LOGOS) return `<span class="av" style="background:${avColor(a)}" aria-hidden="true">${esc(initials(a))}</span>`;
   const logo = src('logos/' + slug(a) + '.png');
   return `<span class="av" style="background:${avColor(a)}"><img src="${esc(logo)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc(initials(a))}'))"></span>`;
 }
@@ -402,7 +414,7 @@ const INTRO = Object.fromEntries(ENTITIES.map(([t,,i])=>[t,i]));
 const inType = (it,t) => t==='All' || types(it).includes(t);
 const firstImgOf = list => { const it = list.find(it=>imgs(it).length); return it ? src(imgs(it)[0]) : ''; };
 function bubble(label, key, img, on, extra=''){
-  return `<a class="bub${on?' on':''}" href="#" data-key="${esc(key)}" ${extra}><i><span class="none">${esc(label[0])}${img?`<img src="${esc(img)}" alt="" onerror="this.remove()">`:''}</span></i><em>${esc(label)}</em></a>`;
+  return `<button type="button" class="bub${on?' on':''}"${on?' aria-pressed="true"':''} data-key="${esc(key)}" ${extra}><i><span class="none">${esc(label[0])}${img?`<img src="${esc(img)}" alt="" onerror="this.remove()">`:''}</span></i><em>${esc(label)}</em></button>`;
 }
 
 function build(){
@@ -435,12 +447,12 @@ function render(){
   // bubbles: on All they jump to a section; inside a tab they filter by client
   const inTab = items.filter(it => inType(it,tab));
   if(tab==='All'){
-    $('#hl-row').innerHTML = cats.map(c => bubble(SHORT[c]||c, 'cat:'+slug(c), src('logos/'+slug(c)+'.png'), false, `data-fallback="${esc(firstImgOf(items.filter(it=>it.Entity===c)))}"`)).join('');
+    $('#hl-row').innerHTML = cats.map(c => bubble(SHORT[c]||c, 'cat:'+slug(c), USE_LOGOS ? src('logos/'+slug(c)+'.png') : firstImgOf(items.filter(it=>it.Entity===c)), false, `data-fallback="${esc(firstImgOf(items.filter(it=>it.Entity===c)))}"`)).join('');
   } else {
     const accts = cats.filter(c => inTab.some(it => account(it)===c));
     $('#hl-row').innerHTML = accts.length > 1
       ? bubble('All', '', '', !who) + accts.map(a => {
-          const logo = src('logos/' + slug(a) + '.png');
+          const logo = USE_LOGOS ? src('logos/' + slug(a) + '.png') : firstImgOf(inTab.filter(it=>account(it)===a));
           return bubble(SHORT[a]||a, 'who:'+a, logo, who===a, `data-fallback="${esc(firstImgOf(inTab.filter(it=>account(it)===a)))}"`);
         }).join('')
       : '';
@@ -466,7 +478,8 @@ function render(){
         </section>` : '';
       ORDER.push(...list.map(([,i])=>i));
       return card + `<div class="grid">${list.map(([it,i])=>cell(it,i)).join('')}</div>`;
-    }).join('') || '<p class="empty">Check a box in the Include column of the sheet to show a piece here.</p>');
+    }).join('') || `<p class="empty">No work to show here yet. <a href="${location.pathname}">See all work</a></p>`);
+  $('#status').textContent = note ? `Showing ${shown.length} ${shown.length===1?'piece':'pieces'}` : '';
 
   spy();
 }
@@ -498,6 +511,14 @@ function cell(it, i){
   return `<button class="cell" data-open="${i}" aria-label="${esc(it.Title)}">${thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy" onerror="this.outerHTML=this.nextElementSibling.dataset.fb">` : fallback}${thumb?`<span hidden data-fb="${esc(fallback)}"></span>`:''}${badge?`<span class="badge">${badge}</span>`:''}${thumb?`<span class="cap-on-hover">${esc(it.Title)}</span>`:''}</button>`;
 }
 
+/* Keep the open project and skill filter in the address bar so links can be shared */
+function setParam(k, v){
+  try{ const u = new URL(location.href); v ? u.searchParams.set(k, v) : u.searchParams.delete(k); history.replaceState(null, '', u); }catch(e){}
+}
+/* While a viewer is open, keep keyboard focus inside it */
+const PAGE = () => ['#top', '.profile', '#hl', '#feed', 'footer'].map(s => $(s)).filter(Boolean);
+function lockPage(on){ PAGE().forEach(el => el.inert = on); }
+
 let pvAt = -1, pvFocus = null;
 function openPV(i){
   if(pvAt<0) pvFocus = document.activeElement;
@@ -507,13 +528,14 @@ function openPV(i){
   wireSlides(body);
   $('#pv-prev').disabled = pvAt<=0; $('#pv-next').disabled = pvAt>=ORDER.length-1;
   $('#pv').classList.add('open'); $('#pv').scrollTop = 0; document.body.style.overflow='hidden';
+  lockPage(true); setParam('work', slug(items[i].Title));
   $('#pv-close').focus();
 }
-function closePV(){ $('#pv').classList.remove('open'); document.body.style.overflow=''; pvAt=-1; pvFocus && pvFocus.focus(); }
+function closePV(){ $('#pv').classList.remove('open'); document.body.style.overflow=''; pvAt=-1; lockPage(false); setParam('work', ''); pvFocus && pvFocus.focus(); }
 function stepPV(d){ const n = pvAt+d; if(n>=0 && n<ORDER.length) openPV(ORDER[n]); }
 
 function setTab(t, keepScroll){
-  tab = t; who = null; skill = null;
+  tab = t; who = null; skill = null; setParam('skill', '');
   document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab===t));
   const b = document.querySelector(`.tab[data-tab="${CSS.escape(t)}"]`); b && b.scrollIntoView({inline:'center', block:'nearest'});
   try{ history.replaceState(null,'', t==='All' ? location.pathname+location.search : '#'+slug(t)); }catch(e){}
@@ -547,11 +569,11 @@ addEventListener('scroll', () => requestAnimationFrame(onScroll), {passive:true}
 
 document.addEventListener('click', e => {
   const t = e.target.closest('.tab'); if(t) return setTab(t.dataset.tab);
-  if(e.target.closest('[data-clear]')){ who=null; skill=null; render(); return; }
+  if(e.target.closest('[data-clear]')){ who=null; skill=null; setParam('skill', ''); render(); return; }
   if(e.target.closest('[data-toggle]')){ const box=$('#skills'); box.classList.toggle('folded'); e.target.textContent = box.classList.contains('folded') ? `All ${box.querySelectorAll('.skill').length} skills` : 'Fewer skills'; return; }
   const sk = e.target.closest('.skill');
   if(sk){
-    const k = sk.dataset.skill; skill = (skill===k) ? null : k;
+    const k = sk.dataset.skill; skill = (skill===k) ? null : k; setParam('skill', skill);
     if(pvAt>=0) closePV();
     if(skill && tab!=='All'){ tab='All'; who=null; document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab==='All')); }
     render();
@@ -591,11 +613,11 @@ function openLB(i,k){
   const s = $('#lb-slides');
   s.innerHTML = imgs(it).map((n,k)=>slide(n, it.Title, k)).join('');
   $('#lb-cap').textContent = it.Title;
-  $('#lb').classList.add('open'); document.body.style.overflow='hidden';
+  $('#lb').classList.add('open'); document.body.style.overflow='hidden'; lockPage(true); $('#pv').inert = true;
   requestAnimationFrame(()=>{ s.scrollLeft = k*s.clientWidth; });
   $('#lb-close').focus();
 }
-function closeLB(){ $('#lb').classList.remove('open'); if(pvAt<0) document.body.style.overflow=''; lastFocus && lastFocus.focus(); }
+function closeLB(){ $('#lb').classList.remove('open'); $('#pv').inert = false; if(pvAt<0){ document.body.style.overflow=''; lockPage(false); } lastFocus && lastFocus.focus(); }
 document.addEventListener('keydown', e => {
   if(!$('#lb').classList.contains('open')){
     if(pvAt<0) return;
@@ -626,8 +648,15 @@ document.addEventListener('keydown', e => {
   const h = location.hash.slice(1);
   const fromHash = TYPES.find(t => slug(t)===h);
   if(fromHash) tab = fromHash;
+  const q = new URLSearchParams(location.search);
+  const wantSkill = q.get('skill');
+  if(wantSkill && items.some(it => skillsOf(it).includes(wantSkill))) skill = wantSkill;
   build();
   if(fromHash) setTab(fromHash, true);
+  if(skill && fromHash){ skill = wantSkill; setParam('skill', skill); render(); }
+  const wantWork = q.get('work');
+  const wi = wantWork ? items.findIndex(it => slug(it.Title)===wantWork) : -1;
+  if(wi >= 0 && ORDER.includes(wi)) openPV(wi);
 })();
 </script>
 </body>
