@@ -1,0 +1,52 @@
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --color-paper: oklch(95.5% 0.008 190); --color-paper-2: oklch(92% 0.01 190); --color-paper-3: oklch(88.5% 0.012 190);
+  --color-ink: oklch(22% 0.03 216); --color-ink-2: oklch(34% 0.03 210); --color-muted: oklch(44% 0.022 200);
+  --color-rule: oklch(84% 0.012 190);
+  --color-accent: oklch(52% 0.18 291); --color-accent-ink: oklch(98% 0.008 291); --color-focus: oklch(52% 0.2 291);
+  --color-field: oklch(26.8% 0.032 216); --color-field-ink: oklch(95% 0.008 190); --color-field-muted: oklch(80% 0.02 195);
+  --color-seal: oklch(43.3% 0.051 181); --color-seal-2: oklch(35% 0.1 289);
+  --color-scrim: oklch(16% 0.02 216 / 0.92); --color-shade: oklch(16% 0.02 216 / 0.72); --color-video: oklch(14% 0.012 216); --color-on-photo: oklch(98% 0.005 190);
+  --font-display: "Instrument Serif", Georgia, ui-serif, serif; --font-body: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
+  --display-weight: 400;
+  --swatch-fog: oklch(52% 0.18 291);
+  --swatch-kelp: oklch(40% 0.055 181);
+  --swatch-harbor: oklch(26.8% 0.032 216);
+  --swatch-jacaranda: oklch(35% 0.1 289);
+  --radius-card: 6px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -0.01em;
+}
+
+/* Palettes built from Bryan's brand colours: harbor, kelp, jacaranda, fog. The switcher sets data-palette on <html>. */
+[data-palette="kelp"] {
+  --color-paper: oklch(95% 0.012 165); --color-paper-2: oklch(91.5% 0.016 165); --color-paper-3: oklch(88% 0.02 165);
+  --color-ink: oklch(22% 0.03 200); --color-ink-2: oklch(33% 0.035 190); --color-muted: oklch(43% 0.03 180);
+  --color-rule: oklch(84% 0.018 170);
+  --color-field: oklch(40% 0.055 181); --color-field-ink: oklch(96% 0.01 165); --color-field-muted: oklch(84% 0.03 170);
+  --color-seal: oklch(26.8% 0.032 216);
+}
+[data-palette="harbor"] {
+  color-scheme: dark;
+  --color-paper: oklch(19% 0.024 216); --color-paper-2: oklch(23% 0.028 216); --color-paper-3: oklch(27% 0.03 216);
+  --color-ink: oklch(94% 0.008 190); --color-ink-2: oklch(85% 0.012 195); --color-muted: oklch(72% 0.02 200);
+  --color-rule: oklch(33% 0.03 216);
+  --color-accent: oklch(76% 0.12 172); --color-accent-ink: oklch(19% 0.024 216); --color-focus: oklch(78% 0.16 172);
+  --color-field: oklch(27% 0.03 216); --color-field-ink: oklch(95% 0.008 190); --color-field-muted: oklch(76% 0.02 195);
+  --color-seal: oklch(43.3% 0.051 181); --color-seal-2: oklch(35% 0.1 289);
+}
+[data-palette="jacaranda"] {
+  --color-paper: oklch(95.5% 0.012 291); --color-paper-2: oklch(92% 0.018 291); --color-paper-3: oklch(88.5% 0.022 291);
+  --color-ink: oklch(22% 0.03 216); --color-ink-2: oklch(33% 0.04 260); --color-muted: oklch(44% 0.035 280);
+  --color-rule: oklch(85% 0.02 291);
+  --color-accent: oklch(48% 0.12 181); --color-accent-ink: oklch(98% 0.008 181); --color-focus: oklch(50% 0.14 181);
+  --color-field: oklch(35% 0.1 289); --color-field-ink: oklch(96% 0.01 291); --color-field-muted: oklch(84% 0.04 291);
+  --color-seal: oklch(43.3% 0.051 181);
+}
