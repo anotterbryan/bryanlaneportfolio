@@ -203,7 +203,37 @@ footer .cta{margin-top:18px}
 .lb-close{position:absolute;top:10px;right:12px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:24px;z-index:2}
 .lb-cap{color:#D6DEDC;text-align:center;font-size:14px;padding:0 16px 18px}
 
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* ---------- Motion ---------- */
+@property --spin{syntax:'<angle>';inherits:false;initial-value:200deg}
+.tabs{position:relative}
+.tabs .ink{position:absolute;left:0;bottom:0;height:2px;width:1px;border-radius:2px;background:var(--jacaranda);transform-origin:left center;transition:transform .35s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.tabs.has-ink .tab[aria-selected="true"]{border-bottom-color:transparent}
+.bub i{transition:background .25s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.bub:hover i{transform:scale(1.06)}
+.bub:active i{transform:scale(.94)}
+.bub.on i{background:conic-gradient(from var(--spin),var(--jacaranda),var(--kelp),var(--jacaranda));animation:ring .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes ring{from{--spin:-160deg}to{--spin:200deg}}
+.rv{opacity:0;transform:translateY(18px) scale(.98);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+.section-card.rv{transform:translateY(26px)}
+.cell{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .5s ease}
+.cell.rv{transform:translateY(18px) scale(.97)}
+.cell.rv.in{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.cell img{transition:opacity .2s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.cell:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){
+  .cell:hover{z-index:2;box-shadow:0 14px 30px rgba(18,42,48,.28)}
+  .cell:hover img{transform:scale(1.07)}
+}
+.pill,.skill{transition:background-color .15s,box-shadow .15s,transform .15s}
+.pill:active,.skill:active,.pv-nav button:active{transform:scale(.96)}
+.pv.open{animation:fadein .25s ease}
+.pv.open .pv-body .post{animation:rise .4s cubic-bezier(.2,.8,.2,1)}
+.lb.open{animation:fadein .2s ease}
+@keyframes fadein{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.97)}}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.rv{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -430,7 +460,8 @@ function build(){
   $('#tabs').innerHTML = tabNames.map(t => {
     const n = items.filter(it=>inType(it,t)).length;
     return `<button class="tab" role="tab" data-tab="${esc(t)}" aria-selected="${t===tab}">${esc(t)}<b>${n}</b></button>`;
-  }).join('');
+  }).join('') + '<span class="ink" aria-hidden="true"></span>';
+  $('#tabs').classList.add('has-ink');
   render();
 }
 
@@ -482,6 +513,8 @@ function render(){
   $('#status').textContent = note ? `Showing ${shown.length} ${shown.length===1?'piece':'pieces'}` : '';
 
   spy();
+  reveal();
+  moveInk();
 }
 
 function wireSlides(root){
@@ -495,6 +528,39 @@ function wireSlides(root){
       const it = items[+s.dataset.i];
       s.closest('.media').outerHTML = `<div class="tile t${s.dataset.i%3}"><small>${esc(it.Entity)}</small><b>${esc(it.Title)}</b><p>${esc(it['My Role']||'')}</p></div>`;
     }, {once:true});
+  });
+}
+
+/* ---------- Motion: reveal on scroll, sliding tab underline, tilt on hover ---------- */
+const CALM = matchMedia('(prefers-reduced-motion: reduce)');
+const seen = new IntersectionObserver(es => es.forEach(e => {
+  if(e.isIntersecting){ e.target.classList.add('in'); seen.unobserve(e.target); }
+}), {rootMargin:'0px 0px -8% 0px'});
+function reveal(){
+  if(CALM.matches || !('IntersectionObserver' in window)) return;
+  document.querySelectorAll('#feed .section-card, #feed .grid').forEach(g => {
+    const kids = g.classList.contains('grid') ? [...g.children] : [g];
+    kids.forEach((el, k) => { el.classList.add('rv'); el.style.setProperty('--d', (k % 3) * 70 + 'ms'); seen.observe(el); });
+  });
+}
+function moveInk(){
+  const ink = document.querySelector('#tabs .ink'), on = document.querySelector('#tabs .tab[aria-selected="true"]');
+  if(!ink || !on) return;
+  ink.style.transform = `translateX(${on.offsetLeft + 12}px) scaleX(${on.offsetWidth - 24})`;
+}
+addEventListener('resize', moveInk, {passive:true});
+document.fonts && document.fonts.ready.then(moveInk);
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  document.addEventListener('pointermove', e => {
+    if(CALM.matches) return;
+    const c = e.target.closest && e.target.closest('.cell'); if(!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 10 + 'deg');
+    c.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 10 + 'deg');
+  }, {passive:true});
+  document.addEventListener('pointerout', e => {
+    const c = e.target.closest && e.target.closest('.cell');
+    if(c && !c.contains(e.relatedTarget)){ c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); }
   });
 }
 
