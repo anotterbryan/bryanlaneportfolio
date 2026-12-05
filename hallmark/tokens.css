@@ -17,6 +17,7 @@
   --color-scrim: oklch(16% 0.02 216 / 0.92); --color-shade: oklch(16% 0.02 216 / 0.72); --color-video: oklch(14% 0.012 216); --color-on-photo: oklch(98% 0.005 190);
   --font-display: "Instrument Serif", Georgia, ui-serif, serif; --font-body: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
   --display-weight: 400;
+  --radius-btn: 999px; --radius-tile: 6px;
   --swatch-fog: oklch(52% 0.18 291);
   --swatch-kelp: oklch(40% 0.055 181);
   --swatch-harbor: oklch(26.8% 0.032 216);
@@ -27,26 +28,36 @@
 
 /* Palettes built from Bryan's brand colours: harbor, kelp, jacaranda, fog. The switcher sets data-palette on <html>. */
 [data-palette="kelp"] {
-  --color-paper: oklch(95% 0.012 165); --color-paper-2: oklch(91.5% 0.016 165); --color-paper-3: oklch(88% 0.02 165);
-  --color-ink: oklch(22% 0.03 200); --color-ink-2: oklch(33% 0.035 190); --color-muted: oklch(43% 0.03 180);
-  --color-rule: oklch(84% 0.018 170);
-  --color-field: oklch(40% 0.055 181); --color-field-ink: oklch(96% 0.01 165); --color-field-muted: oklch(84% 0.03 170);
+  /* Kelp: a modern grotesk voice, squared-off buttons, green-tinted paper */
+  --color-paper: oklch(94.5% 0.022 165); --color-paper-2: oklch(91% 0.028 165); --color-paper-3: oklch(87% 0.032 165);
+  --color-ink: oklch(24% 0.04 178); --color-ink-2: oklch(33% 0.045 178); --color-muted: oklch(42% 0.035 175);
+  --color-rule: oklch(83% 0.03 168);
+  --color-accent: oklch(46% 0.09 175); --color-accent-ink: oklch(97% 0.01 165); --color-focus: oklch(46% 0.12 175);
+  --color-field: oklch(40% 0.055 181); --color-field-ink: oklch(96% 0.01 165); --color-field-muted: oklch(86% 0.03 170);
   --color-seal: oklch(26.8% 0.032 216);
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif; --display-weight: 700; --tracking-display: -0.035em;
+  --radius-btn: 8px; --radius-tile: 2px;
 }
 [data-palette="harbor"] {
+  /* Harbor: dark water, a high-contrast display serif, crisp square corners */
   color-scheme: dark;
   --color-paper: oklch(19% 0.024 216); --color-paper-2: oklch(23% 0.028 216); --color-paper-3: oklch(27% 0.03 216);
   --color-ink: oklch(94% 0.008 190); --color-ink-2: oklch(85% 0.012 195); --color-muted: oklch(72% 0.02 200);
   --color-rule: oklch(33% 0.03 216);
-  --color-accent: oklch(76% 0.12 172); --color-accent-ink: oklch(19% 0.024 216); --color-focus: oklch(78% 0.16 172);
+  --color-accent: oklch(78% 0.12 172); --color-accent-ink: oklch(19% 0.024 216); --color-focus: oklch(80% 0.16 172);
   --color-field: oklch(27% 0.03 216); --color-field-ink: oklch(95% 0.008 190); --color-field-muted: oklch(76% 0.02 195);
   --color-seal: oklch(43.3% 0.051 181); --color-seal-2: oklch(35% 0.1 289);
+  --font-display: "DM Serif Display", Georgia, ui-serif, serif; --tracking-display: -0.005em;
+  --radius-btn: 2px; --radius-tile: 0px;
 }
 [data-palette="jacaranda"] {
-  --color-paper: oklch(95.5% 0.012 291); --color-paper-2: oklch(92% 0.018 291); --color-paper-3: oklch(88.5% 0.022 291);
-  --color-ink: oklch(22% 0.03 216); --color-ink-2: oklch(33% 0.04 260); --color-muted: oklch(44% 0.035 280);
-  --color-rule: oklch(85% 0.02 291);
-  --color-accent: oklch(48% 0.12 181); --color-accent-ink: oklch(98% 0.008 181); --color-focus: oklch(50% 0.14 181);
-  --color-field: oklch(35% 0.1 289); --color-field-ink: oklch(96% 0.01 291); --color-field-muted: oklch(84% 0.04 291);
+  /* Jacaranda: lavender paper, plum ink, a soft rounded serif, softer corners */
+  --color-paper: oklch(95% 0.022 295); --color-paper-2: oklch(91.5% 0.03 295); --color-paper-3: oklch(88% 0.035 295);
+  --color-ink: oklch(25% 0.07 290); --color-ink-2: oklch(34% 0.07 290); --color-muted: oklch(44% 0.06 290);
+  --color-rule: oklch(84% 0.035 293);
+  --color-accent: oklch(46% 0.1 181); --color-accent-ink: oklch(98% 0.008 181); --color-focus: oklch(48% 0.12 181);
+  --color-field: oklch(35% 0.1 289); --color-field-ink: oklch(96% 0.01 291); --color-field-muted: oklch(85% 0.04 291);
   --color-seal: oklch(43.3% 0.051 181);
+  --font-display: "Fraunces", Georgia, ui-serif, serif; --tracking-display: -0.02em;
+  --radius-btn: 999px; --radius-tile: 16px;
 }
