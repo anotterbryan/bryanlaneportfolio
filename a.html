@@ -391,7 +391,8 @@ const src = n => (window.imgSrc ? window.imgSrc(n) : 'images/' + n);
 
 /* The account a post comes from: the client name before any "·", "×", "(" or "," */
 const account = it => it.Entity || 'Bryan Lane';
-const types = it => TYPES.filter(t => isOn(it[t]));
+// a piece's type: the Type dropdown in the sheet (several allowed, comma-separated), or the older TRUE/FALSE columns
+const types = it => { const picked = tags(it.Type).map(x => TYPES.find(t => t.toLowerCase()===x.toLowerCase())).filter(Boolean); return picked.length ? picked : TYPES.filter(t => isOn(it[t])); };
 const initials = s => s.replace(/[^A-Za-z0-9 ]/g,'').split(/\s+/).filter(w=>!/^(the|of|and|for|at|a)$/i.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase() || 'BL';
 const AV_COLORS = ['#2E5A52','#7656D1','#122A30','#4F6F6A','#5B47A8','#3F5E66'];
 const avColor = s => AV_COLORS[[...s].reduce((a,c)=>a+c.charCodeAt(0),0) % AV_COLORS.length];
