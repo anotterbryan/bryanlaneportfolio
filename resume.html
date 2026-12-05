@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="fog">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#EEF2F1">
+<title>Bryan R. Lane: résumé</title>
+<meta name="description" content="Résumé of Bryan R. Lane, event coordinator and marketer in San Diego.">
+<link rel="preload" href="hallmark/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Hallmark · shape: Long Document, a two-column résumé · genre: editorial · theme: brand · redesign: full
+ * paper: oklch(95.5% 0.008 190) · accent: oklch(52% 0.18 291) · display: Instrument Serif · body: Bricolage Grotesque · hero: the name and contact on one line · nav: a back link and the download · footer: none, the page ends on the last section · signature: Bryan's two-column résumé, reflowing to one readable column on a phone
+ * axes: light/high-contrast-serif/chromatic-violet · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · waive 44c · the masthead is a name and a contact line · a résumé opens on its name, not a first-screen visual */
+/* Hallmark · waive 59 · 82px between résumé sections · a résumé reads as one continuous document, not a landing page */
+/* Hallmark · waive 77 · div.head is the name and contact · it is a document masthead, not a page section */
+/* Hallmark · waive 78 · section heads at 25px · résumé headings are wayfinding, a step under the name */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, a résumé is words; the serif heads and the sidebar column carry the shape */
+@import url("./hallmark/fonts.css");
+@import url("./hallmark/tokens.css");
+@import url("./hallmark/base.css");
+
+:root{ --nav-h:60px; --container:1100px; }
+a{ color:inherit; }
+.wrap{ max-width:var(--container); margin-inline:auto; padding-inline:var(--gutter); }
+.sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+.top{ position:sticky; top:0; z-index:var(--z-sticky-nav); background:var(--color-paper); border-bottom:var(--rule-hair) solid var(--color-rule); }
+.bar{ height:var(--nav-h); display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm); }
+.back{ white-space:nowrap; display:inline-flex; align-items:center; min-height:44px; font-size:var(--text-sm); font-weight:700; text-decoration:none; }
+.back:hover{ color:var(--color-accent); }
+.pill{ white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 var(--space-lg); border-radius:var(--radius-pill); background:var(--color-ink); color:var(--color-paper); text-decoration:none; font-weight:700; font-size:var(--text-sm); transition:background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.pill:hover{ background:var(--color-accent); color:var(--color-accent-ink); }
+.pill:active{ transform:scale(.97); }
+
+/* Masthead */
+.head{ padding-block:var(--space-2xl) var(--space-xl); border-bottom:2px solid var(--color-ink); }
+.head h1{ font-size:clamp(2.75rem, 6vw + 1rem, 5.5rem); line-height:.95; }
+.contact{ list-style:none; margin:var(--space-md) 0 0; padding:0; display:flex; flex-wrap:wrap; gap:var(--space-2xs) var(--space-lg); font-size:var(--text-md); }
+.contact a{ text-decoration-color:var(--color-rule); text-underline-offset:3px; }
+.contact a:hover{ color:var(--color-accent); text-decoration-color:currentColor; }
+
+/* The two columns: the reference column on the left and the story on the right, as in the PDF; on a phone the story comes first */
+.cv{ display:grid; grid-template-columns:minmax(0, 4fr) minmax(0, 8fr); gap:var(--space-2xl) var(--gap-columns); padding-block:var(--space-xl) var(--space-3xl); align-items:start; }
+.side{ grid-row:1; grid-column:1; padding-right:var(--space-xl); border-right:var(--rule-hair) solid var(--color-rule); }
+.main{ grid-row:1; grid-column:2; }
+section + section{ margin-top:var(--space-xl); }
+h2{ max-width:none; font-size:var(--text-2xl); line-height:1.05; padding-bottom:var(--space-xs); margin-bottom:var(--space-md); border-bottom:var(--rule-hair) solid var(--color-rule); }
+.side h2{ font-size:var(--text-xl); }
+p, li{ max-width:68ch; }
+.summary{ font-size:var(--text-lead); line-height:1.5; }
+ul.points{ margin:0; padding-left:var(--space-md); display:grid; gap:var(--space-xs); }
+ul.points li::marker{ color:var(--color-accent); }
+.points b{ font-weight:700; }
+
+.job + .job{ margin-top:var(--space-lg); }
+.job-head{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0 var(--space-md); }
+.job h3{ font-family:var(--font-body); font-size:var(--text-lg); font-weight:700; letter-spacing:0; line-height:1.3; }
+.job time, .job .when{ font-size:var(--text-sm); color:var(--color-muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.job .where{ margin:var(--space-3xs) 0 var(--space-xs); color:var(--color-ink-2); font-size:var(--text-md); }
+
+.plain{ list-style:none; margin:0; padding:0; display:grid; gap:var(--space-xs); font-size:var(--text-md); }
+.side .points{ font-size:var(--text-md); }
+.edu h3{ font-family:var(--font-body); font-size:var(--text-md); font-weight:700; letter-spacing:0; }
+.edu p{ margin-top:var(--space-3xs); }
+.edu-work{ margin-top:var(--space-sm); }
+.edu .when{ color:var(--color-muted); font-size:var(--text-sm); }
+.links a{ text-underline-offset:3px; text-decoration-color:var(--color-rule); }
+.links a:hover{ color:var(--color-accent); text-decoration-color:currentColor; }
+
+.focus{ list-style:none; margin:var(--space-sm) 0 0; padding:0; display:flex; flex-wrap:wrap; gap:var(--space-2xs) var(--space-lg); font-size:var(--text-lg); color:var(--color-accent); }
+.about{ margin-bottom:var(--space-xs); color:var(--color-ink-2); }
+.entry + .entry{ margin-top:var(--space-sm); }
+.entry p{ color:var(--color-ink-2); }
+.sub{ font-family:var(--font-body); font-size:var(--text-md); font-weight:700; letter-spacing:0; margin:var(--space-md) 0 var(--space-xs); }
+h2 + .sub{ margin-top:0; }
+.nums{ margin:0; display:grid; gap:var(--space-md); }
+.nums dt{ font-family:var(--font-display); font-size:var(--text-3xl); line-height:1; font-variant-numeric:tabular-nums; }
+.nums dd{ margin:var(--space-3xs) 0 0; color:var(--color-ink-2); font-size:var(--text-sm); }
+.side a{ text-underline-offset:3px; text-decoration-color:var(--color-rule); }
+.side a:hover{ color:var(--color-accent); text-decoration-color:currentColor; }
+@media (max-width:56rem){
+  .cv{ grid-template-columns:minmax(0, 1fr); gap:var(--space-xl); }
+  .side, .main{ grid-row:auto; grid-column:auto; }
+  .side{ padding-right:0; border-right:0; padding-top:var(--space-xl); border-top:2px solid var(--color-ink); }
+  .head{ padding-block:var(--space-xl) var(--space-lg); }
+  body{ font-size:var(--text-lead); }
+  .summary{ font-size:var(--text-lead); }
+}
+@media print{
+  .top{ display:none; }
+  .head{ padding-block:0 var(--space-sm); }
+  .cv{ padding-block:var(--space-md) 0; }
+  a{ text-decoration:none; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="bar wrap">
+    <a class="back" href="./" id="back">Portfolio</a>
+    <a class="pill" href="resume/Bryan_Lane_Resume.pdf" download="Bryan_Lane_Resume.pdf">Download PDF</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="head">
+    <h1>Bryan R. Lane</h1>
+    <ul class="focus" aria-label="Focus areas"><li>Event Coordination</li><li>Marketing</li><li>Community Engagement</li></ul>
+    <ul class="contact">
+      <li>San Diego, CA</li>
+      <li><a href="tel:+18588694135">858.869.4135</a></li>
+      <li><a href="mailto:bryanrlane@gmail.com">bryanrlane@gmail.com</a></li>
+      <li><a href="./" id="pf">Portfolio</a></li>
+      <li><a href="https://www.linkedin.com/in/studioln/">LinkedIn</a></li>
+    </ul>
+  </div>
+
+  <div class="cv">
+    <div class="main">
+      <section>
+        <h2>Professional summary</h2>
+        <p class="summary">Event coordinator and marketer with 15+ years of planning events and leading teams, and 5+ years of running marketing, e-commerce, and community partnerships. Grew a retailer's online sales 1,315% in three years, wrote award entries that earned a global Top 100 placement four years running, and helped a capital campaign surpass its $2M goal. Recent SDSU business graduate who builds AI-powered tools that take busywork off the team's plate.</p>
+      </section>
+
+      <section>
+        <h2>Professional experience</h2>
+        <article class="job">
+          <div class="job-head"><h3>Event Coordinator, Social Media Marketing</h3><span class="when">Jul 2021 to Present</span></div>
+          <p class="where">San Diego Music Studio, San Marcos, CA</p>
+          <p class="about">Joined a locally owned NAMM Top 100 music retailer offering lessons, rentals, repairs, and sales as its first point of contact for events, marketing, and daily operations. Completed my SDSU marketing internship (MGT 401) here.</p>
+          <ul class="points">
+            <li><b>Campaign Growth:</b> Grew Facebook reach 373%, product net sales 157%, and repair revenue 276% in 12 weeks by planning and publishing a 120+ post content calendar in Meta Business Suite.</li>
+            <li><b>Omnichannel Strategy:</b> Increased website sessions 66% and lifted returning customers from ~47% to 53.6% by linking online booking, email, social, and in-store events.</li>
+            <li><b>Award Writing:</b> Earned a global NAMM Top 100 placement four years running, plus two category nominations, by writing the studio's award submissions.</li>
+            <li><b>Partnerships &amp; Events:</b> Build relationships with local schools, music programs, and vendors through instrument petting zoos, care workshops, and a holiday open house with Conn-Selmer.</li>
+            <li><b>Asset Library:</b> Built a reusable library of photos, templates, and hashtag sets so the team can publish on-brand content quickly.</li>
+            <li><b>Automation:</b> Cut manual data entry with an AI-assisted workflow that reads handwritten repair tickets, logs them to a spreadsheet, and files them by customer.</li>
+          </ul>
+        </article>
+        <article class="job">
+          <div class="job-head"><h3>Digital Marketing &amp; E-Commerce Consultant</h3><span class="when">Jul 2021 to Present</span></div>
+          <p class="where">Reeds For Less, San Marcos, CA</p>
+          <p class="about">Launched and grew the online store for a woodwind reed and accessories retailer serving musicians and school band programs.</p>
+          <ul class="points">
+            <li><b>Sales Growth:</b> Grew annual online sales 1,315%, from $5,200 to $73,600, by building the Shopify store, bulk-package offers, and email marketing.</li>
+            <li><b>Email Program:</b> Scaled email from about 12,000 to 260,000 sends a year across two brands with a 31% open rate, 3 points above the industry average.</li>
+            <li><b>Customer Value:</b> Nearly tripled average order value, from $93 to $271, and raised returning customers from 2% to 32%.</li>
+            <li><b>Targeted Campaigns:</b> Generated $2,956 from a single targeted clarinet reed email and $1,310 from a campaign promoting school purchase orders.</li>
+            <li><b>Product Content:</b> Photographed, edited, and listed 300+ products, and kept pricing compliant through a catalog-wide MAP audit.</li>
+          </ul>
+        </article>
+        <article class="job">
+          <div class="job-head"><h3>Arts Committee Vice Chair &amp; YES Marketing Director</h3><span class="when">Oct 2020 to Oct 2022</span></div>
+          <p class="where">University Club Atop Symphony Towers, San Diego, CA</p>
+          <ul class="points">
+            <li><b>Arts Receptions:</b> Hosted quarterly receptions with nonprofit arts partners, including the La Jolla Music Society, drawing 100+ guests each.</li>
+            <li><b>Signature Event:</b> Hosted a Comic-Con Museum reception at the University Club, followed by a private tour of the museum, while overseeing installations valued at $500K+.</li>
+            <li><b>Brand &amp; Design:</b> Built the Young Executives Society's online presence and designed posters, flyers, and social graphics for every event.</li>
+          </ul>
+        </article>
+        <article class="job">
+          <div class="job-head"><h3>Freelance Designer</h3><span class="when">2022 to Present</span></div>
+          <p class="where">Studio Ln, San Diego, CA</p>
+          <ul class="points">
+            <li><b>Book Covers:</b> Designed book covers and launch kits, including Instagram posts, stories, and a promo video, for author Armando F. Sanchez.</li>
+            <li><b>Client Websites:</b> Built Pictology, a shop site for folk artist Carole Crompton's pysanky eggs and cards, and an author website for Raymond Lane, M.D.</li>
+          </ul>
+        </article>
+        <article class="job">
+          <div class="job-head"><h3>Hospitality Manager</h3><span class="when">Jun 2019 to Sep 2020</span></div>
+          <p class="where">Epiq Global at Mintz Levin, San Diego, CA</p>
+          <ul class="points">
+            <li><b>Client Events:</b> Coordinated depositions, client meetings, and firm events of 4 to 400 guests for clients including JUUL and Disney.</li>
+            <li><b>Standards:</b> Wrote the office Hospitality Manual from scratch and designed themed holiday parties as immersive experiences.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section>
+        <h2>Earlier experience</h2>
+        <article class="job">
+          <h3>Section Leader, Coffee &amp; Tea</h3>
+          <p class="where">Trader Joe's, Mission Valley, San Diego, CA</p>
+          <ul class="points"><li><b>Customer Service:</b> Led ordering, inventory, and displays for the section and earned a bonus for outstanding customer service.</li></ul>
+        </article>
+        <article class="job">
+          <h3>Supervisor &amp; Barista</h3>
+          <p class="where">Starbucks, San Diego, CA</p>
+          <ul class="points"><li><b>Team Leadership:</b> Supervised and trained shift teams at high-volume stores as a certified trainer; Partner of the Quarter 4 times and District Barista Champion.</li></ul>
+        </article>
+        <article class="job">
+          <h3>Event Manager</h3>
+          <p class="where">San Diego Pretzel Company, San Diego Convention Center</p>
+          <ul class="points"><li><b>Event Operations:</b> Ran top-floor operations for one of three contracted vendors, managing 36 staff across 12 carts during Comic-Con.</li></ul>
+        </article>
+      </section>
+
+      <section>
+        <h2>Websites I've built</h2>
+        <ul class="points links">
+          <li><a href="https://sandiegomusicstudio.com/"><b>San Diego Music Studio</b></a>: Shopify storefront for a NAMM Top 100 retailer.</li>
+          <li><a href="https://reedsforless.com/"><b>Reeds For Less</b></a>: Shopify store I built from the ground up.</li>
+          <li><a href="https://raylanewrites.netlify.app/"><b>Ray Lane Writes</b></a>: Author website with a no-code editor.</li>
+          <li><a href="https://anotterbryan.github.io/pictology/"><b>Pictology</b></a>: Shop site for a folk artist.</li>
+          <li><a href="https://anotterbryan.github.io/uumf/"><b>UU Men's Fellowship</b></a>: Website for First UU's men's group.</li>
+          <li><a href="https://anotterbryan.github.io/werkroom/"><b>The Werkroom</b></a>: Drag Race data site, 82 seasons.</li>
+          <li><a href="https://anotterbryan.github.io/marqd/"><b>Marq'd</b></a>: Living archive of LGBTQ+ stories.</li>
+        </ul>
+      </section>
+    </div>
+
+    <aside class="side" aria-label="Education, skills and more">
+      <section class="edu">
+        <h2>Education</h2>
+        <div class="entry"><h3>Bachelor of Science</h3><p>Business Administration (Management)<br>San Diego State University<br>Fowler College of Business, 2026</p></div>
+        <div class="entry"><h3>Minor</h3><p>LGBTQ+ Studies<br>San Diego State University</p></div>
+        <div class="entry"><h3>Dean's List</h3><p>Fall 2024 &amp; Spring 2025</p></div>
+      </section>
+
+      <section>
+        <h2>By the numbers</h2>
+        <dl class="nums">
+          <div><dt>1,315%</dt><dd>Online sales growth in three years, Reeds For Less</dd></div>
+          <div><dt>$2.1M+</dt><dd>Helped raise toward First UU San Diego's capital campaign</dd></div>
+          <div><dt>373%</dt><dd>Facebook reach growth in 12 weeks</dd></div>
+          <div><dt>4 years</dt><dd>NAMM Top 100 placement from award entries I wrote</dd></div>
+        </dl>
+      </section>
+
+      <section>
+        <h2>Key skills</h2>
+        <h3 class="sub">Professional skills</h3>
+        <ul class="plain"><li>Content Strategy &amp; Calendars</li><li>Community Partnerships</li><li>Event Planning</li><li>Email Marketing</li><li>Award &amp; Grant-Style Writing</li><li>Brand &amp; Graphic Design</li></ul>
+        <h3 class="sub">Technical skills</h3>
+        <ul class="plain"><li>Shopify &amp; Squarespace</li><li>Meta Business Suite</li><li>Constant Contact</li><li>Canva</li><li>Excel &amp; Google Sheets</li><li>Claude &amp; Gemini AI</li></ul>
+      </section>
+
+      <section class="edu">
+        <h2>Awards</h2>
+        <div class="entry"><h3>NAMM Top 100 Dealer</h3><p>San Diego Music Studio, 4 years</p></div>
+        <div class="entry"><h3>Best Store Design, Nominee</h3><p>NAMM Retail Awards, 2024</p></div>
+        <div class="entry"><h3>Music Makes a Difference, Nominee</h3><p>NAMM Retail Awards, 2026</p></div>
+        <div class="entry"><h3>Rock the Vote Feature</h3><p>MiraCosta College ASG, 2021</p></div>
+      </section>
+
+      <section>
+        <h2>Coursework &amp; projects</h2>
+        <ul class="plain"><li>3M Case Analysis, MGT 405</li><li>SPOT Co. Collar, MGT 353</li><li>LEGO Vietnam, MGT 357</li><li>HR Analytics (SPSS), MGT 468</li><li>The 3rd Wheel, MGT 358</li></ul>
+      </section>
+
+      <section class="edu">
+        <h2>Stage &amp; speaking</h2>
+        <div class="entry"><h3>Music Machine Show Choir</h3><p>Vienna performance; 4th of 30 at FAME New York</p></div>
+        <div class="entry"><h3>Lay-Led Sunday Services (3)</h3><p>First UU San Diego</p></div>
+        <div class="entry"><h3>San Diego Shakespeare Festival</h3><p>Balboa Park</p></div>
+        <div class="entry"><h3>Thespian Society President</h3><p>Two terms</p></div>
+      </section>
+
+      <section class="edu">
+        <h2>Social media I've managed</h2>
+        <div class="entry"><h3><a href="https://www.instagram.com/sandiegomusicstudio/">@sandiegomusicstudio</a></h3><p>San Diego Music Studio</p></div>
+        <div class="entry"><h3><a href="https://www.instagram.com/reeds4less/">@reeds4less</a></h3><p>Reeds For Less</p></div>
+        <div class="entry"><h3><a href="https://www.instagram.com/sdyoungexecs/">@sdyoungexecs</a></h3><p>Young Executives Society</p></div>
+        <div class="entry"><h3><a href="https://www.instagram.com/mccasg/">@mccasg</a></h3><p>MiraCosta College ASG</p></div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<script>
+(function(){
+  const ok = ['fog','kelp','harbor','jacaranda'];
+  let p = new URLSearchParams(location.search).get('palette');
+  if(!ok.includes(p)){ try{ p = localStorage.getItem('bl-palette'); }catch(e){} }
+  if(ok.includes(p)) document.documentElement.dataset.palette = p;
+  /* Back goes to whichever version of the portfolio you came from */
+  try{ const r = new URL(document.referrer); if(r.origin===location.origin) { document.getElementById('back').href = r.pathname + r.search; document.getElementById('pf').href = r.pathname + r.search; } }catch(e){}
+})();
+</script>
+</body>
+</html>
